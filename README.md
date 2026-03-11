@@ -1,6 +1,6 @@
-# BAX Claude Plugin
+# BAX Dev Plugin
 
-Plugin de [Claude Code](https://claude.ai/claude-code) para el workflow estándar de desarrollo BAX.
+Plugin del comando `/bax` para el workflow estándar de desarrollo BAX. Soporta **Claude Code** y **Cursor**.
 
 ## Qué hace
 
@@ -20,12 +20,43 @@ El comando `/bax` gestiona el ciclo completo de desarrollo:
 
 ## Requisitos
 
-- [Claude Code](https://claude.ai/claude-code) instalado
-- MCP de Linear configurado (`mcp__claude_ai_Linear__*`)
+- MCP oficial de Linear configurado (ver sección de cada editor)
 - `gh` CLI autenticado en `bax-exchange`
 - `git` configurado en el repo correspondiente
 
-## Instalación
+> ⚠️ **Seguridad:** Usá SOLO el servidor MCP oficial de Linear (`https://mcp.linear.app/mcp`).
+> No uses paquetes npm de terceros ni servidores MCP de la comunidad — evitá dar tus credenciales a código no verificado.
+
+---
+
+## Configuración del MCP de Linear
+
+El servidor oficial de Linear usa **OAuth** — no necesitás API keys ni tokens en la configuración.
+La primera vez que te conectés, se va a abrir el browser para que autorices la conexión con tu cuenta de Linear.
+
+### Claude Code
+
+```bash
+claude mcp add Linear --transport http https://mcp.linear.app/mcp
+```
+
+### Cursor
+
+Agregá en tu `.cursor/mcp.json` (o instalá desde https://linear.app/docs/mcp):
+
+```json
+{
+  "mcpServers": {
+    "Linear": {
+      "url": "https://mcp.linear.app/mcp"
+    }
+  }
+}
+```
+
+---
+
+## Instalación — Claude Code
 
 ```bash
 # 1. Clonar este repo
@@ -37,6 +68,51 @@ claude plugin marketplace add bax-local ~/bax-claude-plugin
 # 3. Instalar el plugin
 claude plugin install bax@bax-local
 ```
+
+---
+
+## Instalación — Cursor
+
+### Opción A: Script automático
+
+```bash
+# 1. Clonar este repo (si no lo tenés)
+git clone https://github.com/bax-exchange/bax-claude-plugin.git ~/bax-claude-plugin
+
+# 2. Ejecutar el instalador
+cd ~/bax-claude-plugin
+./cursor/install.sh
+```
+
+El script:
+1. Copia `cursor/commands/bax.md` → `~/.cursor/commands/bax.md`
+2. Te pide tu email de Linear y lo guarda en `~/.cursor/rules/bax-user.mdc`
+
+### Opción B: Manual
+
+El comando `/bax` en Cursor es simplemente un archivo `.md` dentro de la carpeta `commands`. Podés copiarlo vos mismo:
+
+```bash
+# Global (disponible en todos los proyectos)
+mkdir -p ~/.cursor/commands
+cp cursor/commands/bax.md ~/.cursor/commands/bax.md
+
+# O por proyecto (solo disponible en ese repo)
+mkdir -p <tu-proyecto>/.cursor/commands
+cp cursor/commands/bax.md <tu-proyecto>/.cursor/commands/bax.md
+```
+
+Para que el comando recuerde tu email de Linear sin preguntarte cada vez, creá `~/.cursor/rules/bax-user.mdc`:
+
+```markdown
+---
+description: BAX user identity for /bax workflow
+alwaysApply: true
+---
+linear_email: tu-email@bax.mx
+```
+
+---
 
 ## Uso
 
@@ -56,10 +132,10 @@ claude plugin install bax@bax-local
 
 ### FASE 2 — Después de codear
 
-3. **Commits** — Guía con Conventional Commits según el label del issue
-4. **Pull Request** — Crea el PR contra `development` con el formato correcto
-5. **Actualizar Linear** — Appendea solución + test cases al issue y lo mueve a Ready for QA
-6. **Resumen final** — Muestra rama, URL del PR y link al issue
+1. **Commits** — Guía con Conventional Commits según el label del issue
+2. **Pull Request** — Crea el PR contra `development` con el formato correcto
+3. **Actualizar Linear** — Appendea solución + test cases al issue y lo mueve a Ready for QA
+4. **Resumen final** — Muestra rama, URL del PR y link al issue
 
 ## Convenciones
 
@@ -82,11 +158,39 @@ feat(BAX-301): descripción breve en minúscula
 | Feature | `feat` |
 | Improvement | `refactor` o `feat` |
 
-## Actualizaciones
+## Diferencias entre editores
 
-Para recibir updates del skill:
+El workflow es idéntico en ambos editores. Las únicas diferencias son internas:
+
+| Aspecto | Claude Code | Cursor |
+|---------|-------------|--------|
+| MCP tool prefix | `mcp__claude_ai_Linear__` | `mcp_Linear_` |
+| Email storage | `MEMORY.md` del proyecto | `~/.cursor/rules/bax-user.mdc` |
+| Instalación | `claude plugin install` | Copiar `.md` a `~/.cursor/commands/` |
+
+## Actualizaciones
 
 ```bash
 cd ~/bax-claude-plugin
 git pull
+
+# Si usás Cursor, volver a correr el instalador:
+./cursor/install.sh
+```
+
+## Estructura del repo
+
+```
+bax-claude-plugin/
+├── .claude-plugin/              # Claude Code marketplace config
+│   └── marketplace.json
+├── plugins/                     # Claude Code plugin
+│   └── bax/
+│       ├── .claude-plugin/plugin.json
+│       └── commands/bax.md
+├── cursor/                      # Cursor command
+│   ├── commands/
+│   │   └── bax.md
+│   └── install.sh
+└── README.md
 ```
