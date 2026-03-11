@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "bax-local",
+  "description": "Plugins internos del equipo BAX",
+  "owner": {
+    "name": "BAX Team"
+  },
+  "plugins": [
+    {
+      "name": "bax",
+      "description": "Workflow estándar de desarrollo BAX — Linear issue → rama Git → PR → Ready for QA.",
+      "version": "1.0.0",
+      "author": {
+        "name": "BAX Team"
+      },
+      "source": "./plugins/bax",
+      "category": "development",
+      "strict": false
+    }
+  ]
+}

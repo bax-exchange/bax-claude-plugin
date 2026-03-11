@@ -1,0 +1,7 @@
+{
+  "name": "bax",
+  "description": "Workflow estándar de desarrollo BAX — Linear issue → rama Git → PR → Ready for QA.",
+  "author": {
+    "name": "BAX Team"
+  }
+}
