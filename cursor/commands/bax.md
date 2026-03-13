@@ -194,7 +194,6 @@ EOF
 
 3. Actualizar con `mcp_Linear_save_issue`:
    - `description`: contenido original + sección nueva
-   - `state`: `Ready for QA`
 
 #### 5b — Si NO había issue (trabajo sin ticket)
 
@@ -203,7 +202,6 @@ Crear con `mcp_Linear_save_issue`:
 - `team`: el team correspondiente
 - `description`: qué se hizo + link al PR + test cases
 - `labels`: según tipo de cambio (`Bug` / `Feature` / `Improvement`)
-- `state`: `Ready for QA`
 
 Linkear el PR al issue con `links`.
 
@@ -218,7 +216,7 @@ Al completar la Fase 2, mostrar siempre un resumen:
 
   Rama:    {nombre-de-rama}
   PR:      {url-del-pr}
-  Linear:  {url-del-issue} → Ready for QA
+  Linear:  {url-del-issue} → actualizado
 ```
 
 ---
@@ -268,5 +266,5 @@ Al completar la Fase 2, mostrar siempre un resumen:
       │   (dev codea)
       │
       ▼
-[FASE 2] Commits ──► PR ──► Linear (Ready for QA) ──► Resumen ✅
+[FASE 2] Commits ──► PR ──► Linear (actualizado) ──► Resumen ✅
 ```
