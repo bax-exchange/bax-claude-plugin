@@ -3,7 +3,7 @@ name: bax
 description: >
   Workflow estándar de desarrollo para el equipo BAX. Gestiona el ciclo completo:
   asociación de Linear issue → setup de rama Git → creación de PR → actualización
-  de Linear → Ready for QA. Aplica para todos los proyectos (frontend, backend, mobile).
+  de Linear. Aplica para todos los proyectos (frontend, backend, mobile).
   Usar con /bax o /bax BAX-123.
 ---
 
@@ -203,7 +203,6 @@ EOF
 
 3. Actualizar con `mcp__claude_ai_Linear__save_issue`:
    - `description`: contenido original + sección nueva
-   - `state`: `Ready for QA`
 
 #### 5b — Si NO había issue (trabajo sin ticket)
 
@@ -212,7 +211,6 @@ Crear con `mcp__claude_ai_Linear__save_issue`:
 - `team`: el team correspondiente
 - `description`: qué se hizo + link al PR + test cases
 - `labels`: según tipo de cambio (`Bug` / `Feature` / `Improvement`)
-- `state`: `Ready for QA`
 
 Linkear el PR al issue con `links`.
 
@@ -227,7 +225,7 @@ Al completar la Fase 2, mostrar siempre un resumen:
 
   Rama:    {nombre-de-rama}
   PR:      {url-del-pr}
-  Linear:  {url-del-issue} → Ready for QA
+  Linear:  {url-del-issue} → actualizado
 ```
 
 ---
@@ -277,5 +275,5 @@ Al completar la Fase 2, mostrar siempre un resumen:
       │   (dev codea)
       │
       ▼
-[FASE 2] Commits ──► PR ──► Linear (Ready for QA) ──► Resumen ✅
+[FASE 2] Commits ──► PR ──► Linear (actualizado) ──► Resumen ✅
 ```
